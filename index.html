@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+    <title>OpenWorld Explorer</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+
+    <div id="game-container"></div>
+
+    <!-- Water Overlay -->
+    <div id="water-overlay"></div>
+
+    <!-- Start Screen -->
+    <div id="start-screen">
+        <h1>OPENWORLD EXPLORER</h1>
+        <p>
+            Explore a procedural world.<br>
+            Gather resources.<br>
+            Craft tools.<br>
+            Survive day and night.
+        </p>
+        <p class="controls-hint">
+            Desktop: WASD + Mouse + Space + LClick + Shift<br>
+            Mobile: Joystick + Look + Buttons
+        </p>
+        <button id="start-btn">ENTER WORLD</button>
+    </div>
+
+    <!-- Crosshair -->
+    <div id="crosshair">
+        <div class="cross-v"></div>
+        <div class="cross-h"></div>
+    </div>
+
+    <!-- Top HUD -->
+    <div id="hud">
+        <div id="day-text">Day 1</div>
+        <div id="time-text">12:00</div>
+    </div>
+
+    <!-- Minimap -->
+    <div id="minimap-container" class="hidden">
+        <canvas id="minimap-canvas" width="140" height="140"></canvas>
+    </div>
+
+    <!-- Resource Popup -->
+    <div id="resource-popup"></div>
+
+    <!-- Interaction Text -->
+    <div id="interaction-text" class="hidden">Look at an object</div>
+
+    <!-- Harvest Progress -->
+    <div id="harvest-container">
+        <div id="harvest-bar"></div>
+    </div>
+
+    <!-- Inventory Button -->
+    <button id="inventory-btn">🎒</button>
+
+    <!-- Map Button -->
+    <button id="map-btn">🗺️</button>
+
+    <!-- Hotbar (Bottom Center) -->
+    <div id="hotbar">
+        <div class="hotbar-slot selected" data-hslot="0"></div>
+        <div class="hotbar-slot" data-hslot="1"></div>
+        <div class="hotbar-slot" data-hslot="2"></div>
+        <div class="hotbar-slot" data-hslot="3"></div>
+        <div class="hotbar-slot" data-hslot="4"></div>
+    </div>
+
+    <!-- Combined Inventory + Crafting Panel -->
+    <div id="inventory-panel" class="hidden">
+        <div class="panel-header">
+            <h2>Inventory</h2>
+            <button id="close-inventory">✕</button>
+        </div>
+        <div class="panel-body">
+            <div class="panel-section">
+                <h3>Backpack</h3>
+                <div id="inventory-grid">
+                    <div class="slot" data-slot="0"></div>
+                    <div class="slot" data-slot="1"></div>
+                    <div class="slot" data-slot="2"></div>
+                    <div class="slot" data-slot="3"></div>
+                    <div class="slot" data-slot="4"></div>
+                    <div class="slot" data-slot="5"></div>
+                    <div class="slot" data-slot="6"></div>
+                    <div class="slot" data-slot="7"></div>
+                    <div class="slot" data-slot="8"></div>
+                    <div class="slot" data-slot="9"></div>
+                    <div class="slot" data-slot="10"></div>
+                    <div class="slot" data-slot="11"></div>
+                </div>
+            </div>
+            <div class="panel-section">
+                <h3>Crafting</h3>
+                <div id="craft-list">
+                    <button class="craft-item" data-item="stick">🪵 3 Wood → Stick</button>
+                    <button class="craft-item" data-item="axe">🪓 2 Stick + 1 Stone → Axe</button>
+                    <button class="craft-item" data-item="pickaxe">⛏️ 3 Stone + 2 Stick → Pickaxe</button>
+                    <button class="craft-item" data-item="campfire">🔥 5 Wood → Campfire</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Controls -->
+    <div id="left-joystick-zone">
+        <div id="left-knob"></div>
+    </div>
+    <div id="right-look-zone"></div>
+
+    <!-- Action Buttons -->
+    <button id="sprint-btn">🏃</button>
+    <button id="attack-btn">⚔️</button>
+    <button id="jump-btn">⬆</button>
+
+    <!-- Save Indicator -->
+    <div id="save-indicator">Saved</div>
+
+    <!-- Modules -->
+    <script src="save.js"></script>
+    <script src="inventory.js"></script>
+    <script src="crafting.js"></script>
+    <script src="terrain.js"></script>
+    <script src="world.js"></script>
+    <script src="player.js"></script>
+    <script src="interaction.js"></script>
+    <script src="ui.js"></script>
+    <script src="main.js"></script>
+
+</body>
+</html>
