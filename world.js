@@ -57,7 +57,7 @@ window.World = {
             if(y < WATER_LEVEL + 2 || y > 18) continue;
             var tooClose = false;
             for(var j=0;j<positions.length;j++){ var dx=x-positions[j].x, dz=z-positions[j].z; if(dx*dx+dz*dz<400){tooClose=true;break;} } // 20 unit spacing
-            if(tooClose) continue;
+            if(tooClose || blocked(x,z,6)) continue;
             positions.push({x,y,z});
         }
         var count = positions.length; if(count===0) return;
@@ -100,7 +100,7 @@ window.World = {
             if(y < WATER_LEVEL + 1) continue;
             var tooClose = false;
             for(var j=0;j<positions.length;j++){ var dx=x-positions[j].x, dz=z-positions[j].z; if(dx*dx+dz*dz<64){tooClose=true;break;} }
-            if(tooClose) continue;
+            if(tooClose || blocked(x,z,4)) continue;
             positions.push({x,y,z,scale:0.8+Math.random()*1.2});
         }
         var count = positions.length; if(count===0) return;
@@ -127,7 +127,7 @@ window.World = {
             if(y < 6) continue;
             var tooClose = false;
             for(var j=0;j<positions.length;j++){ var dx=x-positions[j].x, dz=z-positions[j].z; if(dx*dx+dz*dz<100){tooClose=true;break;} }
-            if(tooClose) continue;
+            if(tooClose || blocked(x,z,7)) continue;
             positions.push({x,y,z,scale:1.5+Math.random()*2});
         }
         var count = positions.length; if(count===0) return;
@@ -199,3 +199,5 @@ window.checkCollision = function(nx, nz){
     }
     return false;
 };
+
+function blocked(x,z,r){return colliders.some(function(c){return Math.hypot(x-c.x,z-c.z)<c.radius+r;});}
